@@ -352,7 +352,7 @@
       </div>
       <div class="trust">
         <div><b>٤.٨</b><span>تقييم جوجل</span></div>
-        <div><b>٩ص – ٣ص</b><span>شغالين كل يوم</span></div>
+        <div><b>١٠ص – ٣ص</b><span>شغالين كل يوم</span></div>
         <div><b>١٠+</b><span>سنين خبرة</span></div>
       </div>
     </div>
@@ -377,7 +377,7 @@
       <div class="book">
         <div class="book-head">
           <h2>ميعادك الجديد</h2>
-          <p>المواعيد كل 30 دقيقة، من 9 الصبح لـ 3 بالليل.</p>
+          <p>المواعيد كل 30 دقيقة، من 10 الصبح لـ 3 بالليل.</p>
           <div class="steps" aria-hidden="true">
             <i class="on" data-bar="1"></i><i data-bar="2"></i><i data-bar="3"></i>
           </div>
@@ -450,7 +450,7 @@
       <div class="sec-head">
         <p class="sec-kicker">LOCATION</p>
         <h2 class="sec-title">الفرع</h2>
-        <p class="sec-sub">مصر الجديدة — هيليوبوليس، شغالين من 9 الصبح لـ 3 بالليل، طول أيام الأسبوع.</p>
+        <p class="sec-sub">مصر الجديدة — هيليوبوليس، شغالين من 10 الصبح لـ 3 بالليل، طول أيام الأسبوع.</p>
       </div>
       <div class="br-grid" id="brGrid"></div>
     </div>
@@ -460,7 +460,7 @@
 <footer>
   <div class="wrap foot-in">
     <span class="brand-txt" style="align-items:center"><b class="latin" style="font-size:17px">SAYED ALI</b><span>BARBER SHOP</span></span>
-    <p>١٣٢ شارع عمر بن الخطاب، الماظة، مصر الجديدة، القاهرة · يوميًا من 9 ص لـ 3 ص</p>
+    <p>١٣٠ شارع عمر بن الخطاب، جنب تيفولي دوم، مصر الجديدة، القاهرة · يوميًا من 10 ص لـ 3 ص</p>
     <div class="foot-links">
       <a href="https://wa.me/201118884555" target="_blank" rel="noopener">واتساب</a>
       <a href="tel:+201118884555">01118884555</a>
@@ -487,7 +487,7 @@
 
   var BRANCH = {
     id:'heliopolis', name:'مصر الجديدة — هيليوبوليس', area:'الماظة',
-    addr:'١٣٢ شارع عمر بن الخطاب، الماظة، مصر الجديدة، القاهرة',
+    addr:'١٣٠ شارع عمر بن الخطاب، جنب تيفولي دوم، مصر الجديدة، القاهرة',
     wa:'201118884555', phone:'01118884555',
     map:'https://www.google.com/maps/place/SAYED+ALI+%28Barber+Shop%29+Misr+El+Gadida/@30.0828235,31.3479331,17z'
   };
@@ -535,7 +535,7 @@
   }
   function buildSlots(){
     var arr=[];
-    for(var t=9*60; t<=26*60+30; t+=30) arr.push(t);
+    for(var t=10*60; t<=26*60+30; t+=30) arr.push(t);
     return arr;
   }
   var SLOTS = buildSlots();
@@ -563,7 +563,7 @@
     + '<div class="br-top"><div><span class="area">'+BRANCH.area+'</span><h3>'+BRANCH.name+'</h3></div>'
     + '<span class="brand-mark" style="width:34px;height:34px;font-size:13px">✂</span></div>'
     + '<p class="addr">'+BRANCH.addr+'</p>'
-    + '<p class="hrs">يوميًا · 9:00 ص — 3:00 ص</p>'
+    + '<p class="hrs">يوميًا · 10:00 ص — 3:00 ص</p>'
     + '<div class="br-actions">'
     + '<a class="chip pick" href="#book" data-pick-branch="'+BRANCH.id+'">احجز ميعادك</a>'
     + '<a class="chip" href="https://wa.me/'+BRANCH.wa+'" target="_blank" rel="noopener">واتساب</a>'
@@ -741,10 +741,10 @@
   (function(){
     var n = cairoNowParts();
     var mins = n.h*60 + n.min;
-    var open = mins >= 9*60 || mins < 3*60;
+    var open = mins >= 10*60 || mins < 3*60;
     var el = document.getElementById('openState');
     el.textContent = open ? 'مفتوح دلوقتي' : 'قافل دلوقتي';
-    if(!open){ el.parentNode.innerHTML = '<i class="dot" style="background:#8C94A0"></i> <span id="openState">قافل دلوقتي</span> · بيفتح 9 الصبح'; }
+    if(!open){ el.parentNode.innerHTML = '<i class="dot" style="background:#8C94A0"></i> <span id="openState">قافل دلوقتي</span> · بيفتح 10 الصبح'; }
   })();
 
   /* ---------- init ---------- */
