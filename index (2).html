@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAYED ALI Barber Shop — احجز ميعادك</title>
+<meta name="description" content="SAYED ALI Barber Shop — مصر الجديدة، هيليوبوليس. اختار الخدمة والميعاد، والحجز يوصل على واتساب في ثانية.">
+<meta name="theme-color" content="#080B10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SAYED ALI Barber Shop — احجز ميعادك">
+<meta property="og:description" content="اختار الخدمة والميعاد، والحجز يوصل على واتساب.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080B10'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23C9A24A' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#080B10;
+    --ink-2:#0D1219;
+    --panel:#111823;
+    --panel-2:#151D29;
+    --gold:#C9A24A;
+    --gold-2:#E7CE92;
+    --cream:#F4EFE4;
+    --muted:#96A0AD;
+    --line:rgba(201,162,74,.22);
+    --line-soft:rgba(255,255,255,.08);
+    --radius:18px;
+    --shadow:0 24px 60px -30px rgba(0,0,0,.9);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+    font-weight:400;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:86px;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+  .latin{font-family:'Playfair Display',Georgia,serif;letter-spacing:.18em}
+
+  /* ---------- header ---------- */
+  .hdr{
+    position:sticky;top:0;z-index:40;
+    background:rgba(8,11,16,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .hdr-in{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand-mark{
+    width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;
+    display:grid;place-items:center;color:var(--gold-2);font-size:15px;
+    box-shadow:inset 0 0 18px rgba(201,162,74,.18);
+  }
+  .brand-txt{display:flex;flex-direction:column;line-height:1}
+  .brand-txt b{font-family:'Playfair Display',Georgia,serif;font-size:20px;letter-spacing:.22em;font-weight:600}
+  .brand-txt span{font-size:9px;letter-spacing:.34em;color:var(--muted);margin-top:4px}
+  .hdr-nav{display:none;gap:26px;font-size:14px;color:#C9CFD8}
+  .hdr-nav a:hover{color:var(--gold-2)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:0;border-radius:999px;cursor:pointer;font-weight:700;
+    transition:transform .15s ease,background .2s ease,opacity .2s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#151007;padding:11px 22px;font-size:14px}
+  .btn-gold:hover{background:linear-gradient(135deg,#F2DCA8,var(--gold))}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--cream);padding:11px 22px;font-size:14px}
+  .btn-ghost:hover{border-color:var(--gold)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;background:rgba(201,162,74,.22);color:rgba(244,239,228,.55);border-color:transparent}
+  .btn[hidden]{display:none}
+  .hdr .btn-gold{padding:9px 18px;font-size:13px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:54px 0 40px}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(900px 420px at 85% -10%,rgba(201,162,74,.16),transparent 65%),
+      radial-gradient(600px 400px at 10% 110%,rgba(201,162,74,.07),transparent 60%);
+    pointer-events:none;
+  }
+  .hero-in{position:relative;z-index:2}
+  .hero-mark{
+    position:absolute;z-index:0;inset-inline-start:-4%;top:6%;
+    font-family:'Playfair Display',Georgia,serif;font-size:min(52vw,420px);line-height:.8;
+    color:transparent;-webkit-text-stroke:1px rgba(201,162,74,.13);letter-spacing:.02em;
+    pointer-events:none;user-select:none;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.18em;color:var(--gold-2);
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-bottom:20px;
+  }
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block}
+  h1{
+    font-size:clamp(30px,8.4vw,58px);line-height:1.24;font-weight:900;margin:0 0 16px;letter-spacing:-.01em;
+  }
+  h1 em{font-style:normal;color:var(--gold-2);position:relative}
+  h1 em::after{
+    content:"";position:absolute;inset-inline:0;bottom:-4px;height:2px;
+    background:linear-gradient(90deg,var(--gold),transparent);
+  }
+  .lede{color:#B9C1CC;font-size:15px;max-width:52ch;margin:0 0 26px;font-weight:300}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .trust{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:34px;
+    border-top:1px solid var(--line-soft);padding-top:20px;
+  }
+  .trust div{text-align:center}
+  .trust b{display:block;font-size:18px;color:var(--gold-2);font-weight:700}
+  .trust span{font-size:11px;color:var(--muted)}
+
+  /* ---------- marquee ---------- */
+  .strip{
+    border-block:1px solid var(--line-soft);
+    background:var(--ink-2);
+    overflow:hidden;
+  }
+  .strip-track{
+    display:flex;gap:26px;white-space:nowrap;padding:11px 0;
+    font-size:12px;letter-spacing:.22em;color:#8C94A0;
+    animation:slide 28s linear infinite;
+    width:max-content;
+  }
+  .strip-track span{display:inline-flex;align-items:center;gap:26px}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+  @media (prefers-reduced-motion:reduce){.strip-track{animation:none}}
+
+  /* ---------- sections ---------- */
+  section{padding:46px 0;scroll-margin-top:74px}
+  .sec-head{margin-bottom:24px}
+  .sec-kicker{font-size:11px;letter-spacing:.24em;color:var(--gold);margin:0 0 8px}
+  .sec-title{font-size:clamp(22px,5.4vw,32px);font-weight:800;margin:0;line-height:1.35}
+  .sec-sub{color:var(--muted);font-size:14px;margin:10px 0 0;font-weight:300}
+
+  /* ---------- booking ---------- */
+  .book{
+    background:linear-gradient(180deg,var(--panel),#0E141D);
+    border:1px solid var(--line);border-radius:24px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .book-head{padding:20px 20px 0}
+  .book-head h2{margin:0;font-size:19px;font-weight:800}
+  .book-head p{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+  .steps{display:flex;gap:6px;margin:16px 0 0}
+  .steps i{
+    flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.1);transition:background .3s ease;
+  }
+  .steps i.on{background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+  .step-body{padding:20px}
+  .step{display:none;animation:fade .28s ease}
+  .step.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .step-q{font-size:13px;color:var(--muted);margin:0 0 12px}
+
+  .branch-grid{display:grid;gap:10px}
+  .opt{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:right;
+    background:var(--panel-2);border:1px solid var(--line-soft);border-radius:14px;
+    padding:14px;cursor:pointer;transition:border-color .18s ease,background .18s ease;
+    color:var(--cream);
+  }
+  .opt:hover{border-color:rgba(201,162,74,.45)}
+  .opt[aria-pressed="true"]{border-color:var(--gold);background:rgba(201,162,74,.1)}
+  .opt-main{flex:1;min-width:0}
+  .opt-main b{display:block;font-size:15px;font-weight:700}
+  .opt-main span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .opt-side{font-size:12px;color:var(--gold-2);white-space:nowrap;font-weight:600}
+  .tick{
+    width:20px;height:20px;border-radius:50%;border:1px solid var(--line);flex:0 0 auto;
+    display:grid;place-items:center;font-size:11px;color:transparent;
+  }
+  .opt[aria-pressed="true"] .tick{background:var(--gold);border-color:var(--gold);color:#151007}
+  .opt-main .tag{
+    display:inline-block;width:auto;font-size:10px;font-weight:700;color:#151007;background:var(--gold-2);
+    border-radius:99px;padding:1px 8px;margin-inline-start:6px;margin-top:0;vertical-align:middle;
+  }
+  .svc-note{font-size:11.5px;color:var(--muted);margin:12px 0 0}
+  .opt-main .svc-price-note{display:block;font-size:11px;color:rgba(201,162,74,.85);margin-top:4px}
+
+  .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .days::-webkit-scrollbar{display:none}
+  .day{
+    flex:0 0 auto;min-width:64px;background:var(--panel-2);border:1px solid var(--line-soft);
+    border-radius:12px;padding:9px 6px;text-align:center;cursor:pointer;color:var(--cream);
+    transition:border-color .18s ease,background .18s ease;
+  }
+  .day span{display:block;font-size:10.5px;color:var(--muted)}
+  .day b{display:block;font-size:14px;margin-top:1px}
+  .day[aria-pressed="true"]{border-color:var(--gold);background:rgba(201,162,74,.12)}
+  .day[aria-pressed="true"] span{color:var(--gold-2)}
+
+  .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+  .slot{
+    background:var(--panel-2);border:1px solid var(--line-soft);border-radius:10px;
+    padding:9px 4px;font-size:12.5px;cursor:pointer;color:var(--cream);text-align:center;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .slot:hover:not([disabled]){border-color:rgba(201,162,74,.5)}
+  .slot[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#151007;font-weight:700}
+  .slot[disabled]{opacity:.28;cursor:not-allowed;text-decoration:line-through}
+  .slots-empty{font-size:12.5px;color:#E7B58A;margin-top:14px}
+
+  .summary{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px}
+  .sum-row{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;font-size:13px;border-bottom:1px solid var(--line-soft)}
+  .sum-row:last-child{border-bottom:0}
+  .sum-row span{color:var(--muted)}
+  .sum-row b{font-weight:600;text-align:left}
+  .sum-row.total{background:rgba(201,162,74,.08)}
+  .sum-row.total b{color:var(--gold-2);font-size:15px}
+  .field{display:block;margin-bottom:16px}
+  .field span{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  .field input{
+    width:100%;background:var(--panel-2);border:1px solid var(--line-soft);border-radius:12px;
+    padding:12px 14px;color:var(--cream);font-family:inherit;font-size:14px;outline:none;
+  }
+  .field input:focus{border-color:var(--gold)}
+  .wa{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    background:#25D366;color:#062511;font-weight:800;font-size:15px;
+    border-radius:14px;padding:15px;border:0;cursor:pointer;
+  }
+  .wa:hover{background:#2ee06f}
+  .wa-note{font-size:11.5px;color:var(--muted);text-align:center;margin:10px 0 0}
+  .nav-row{display:flex;gap:10px;margin-top:18px}
+  .nav-row .btn{flex:1;padding:13px;font-size:14px}
+  .book-foot{
+    border-top:1px solid var(--line-soft);padding:14px 20px;display:flex;gap:14px;
+    justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);flex-wrap:wrap;
+  }
+
+  /* ---------- services ---------- */
+  .svc-list{display:grid;gap:10px}
+  .svc{
+    display:flex;gap:14px;align-items:center;background:var(--ink-2);
+    border:1px solid var(--line-soft);border-radius:14px;padding:14px 16px;
+  }
+  .svc-i{flex:1;min-width:0}
+  .svc-i b{display:block;font-size:15px;font-weight:700}
+  .svc-i span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;font-weight:300}
+  .svc-p{text-align:left;white-space:nowrap}
+  .svc-p b{display:block;font-size:12.5px;color:var(--gold-2);font-weight:700}
+  .svc-p span{font-size:10.5px;color:var(--muted)}
+
+  /* ---------- branches ---------- */
+  .br-grid{display:grid;gap:14px}
+  .br{
+    background:linear-gradient(180deg,var(--panel),#0D131B);border:1px solid var(--line-soft);
+    border-radius:18px;padding:18px;
+  }
+  .br-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .br h3{margin:0;font-size:17px;font-weight:800}
+  .br .area{font-size:12px;color:var(--gold);letter-spacing:.06em}
+  .br .addr{font-size:13px;color:#B4BCC7;margin:10px 0 0;font-weight:300}
+  .br .hrs{font-size:12px;color:var(--muted);margin:8px 0 0}
+  .br-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;
+    border:1px solid var(--line);border-radius:99px;padding:7px 13px;color:var(--cream);
+  }
+  .chip:hover{border-color:var(--gold);color:var(--gold-2)}
+  .chip.wa-chip{border-color:rgba(37,211,102,.4);color:#8CE7AF}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line-soft);padding:30px 0 34px;margin-top:20px;background:var(--ink-2)}
+  .foot-in{display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+  .foot-in p{margin:0;font-size:12px;color:var(--muted)}
+  .foot-links{display:flex;gap:16px;font-size:12.5px;color:#B4BCC7;flex-wrap:wrap;justify-content:center}
+
+  /* ---------- sticky bar ---------- */
+  .sticky{
+    position:fixed;inset-inline:0;bottom:0;z-index:50;
+    background:rgba(10,14,20,.96);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    transform:translateY(120%);transition:transform .28s ease;
+  }
+  .sticky.on{transform:none}
+  .sticky-in{display:flex;align-items:center;gap:12px;max-width:1120px;margin:0 auto}
+  .sticky-info{flex:1;min-width:0;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .sticky-info b{display:block;font-size:13px;color:var(--cream);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sticky .btn-gold{padding:12px 18px;font-size:13px;white-space:nowrap}
+
+  /* ---------- desktop ---------- */
+  @media (min-width:768px){
+    body{padding-bottom:0}
+    .hdr-nav{display:flex}
+    .hero{padding:80px 0 64px}
+    .hero-in{max-width:760px}
+    .lede{font-size:17px}
+    .trust{max-width:520px}
+    section{padding:64px 0}
+    .book-head{padding:28px 28px 0}
+    .step-body{padding:26px 28px 28px}
+    .branch-grid{grid-template-columns:repeat(3,1fr)}
+    .slots{grid-template-columns:repeat(8,1fr)}
+    .svc-list{grid-template-columns:1fr 1fr}
+    .br-grid{grid-template-columns:repeat(3,1fr)}
+    .sticky{display:none}
+    .book{display:grid;grid-template-columns:1fr}
+  }
+  @media (min-width:1024px){
+    .book{grid-template-columns:1fr}
+  }
+  /* ---------- message preview ---------- */
+  .wa-preview{margin:16px 0 12px}
+  .pv-label{display:block;font-size:11px;letter-spacing:.04em;color:var(--muted);margin-bottom:8px}
+  .wa-bubble{background:#DCF8C6;color:#0B141A;border-radius:14px 14px 4px 14px;padding:13px 15px;
+    font-size:12.5px;line-height:1.9;white-space:pre-line;word-break:break-word;
+    box-shadow:0 8px 22px rgba(0,0,0,.35);font-weight:600}
+  .demo-note{font-size:11.5px;color:var(--muted);opacity:.8;max-width:520px}
+  .chip.pick{background:rgba(201,162,74,.14);border-color:rgba(201,162,74,.45);color:var(--gold-2)}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="SAYED ALI Barber Shop">
+      <span class="brand-mark">✂</span>
+      <span class="brand-txt"><b style="font-size:19px;letter-spacing:.04em">SAYED ALI</b><span>BARBER SHOP</span></span>
+    </a>
+    <nav class="hdr-nav">
+      <a href="#book">احجز</a>
+      <a href="#services">الخدمات</a>
+      <a href="#branches">الفرع</a>
+    </nav>
+    <a class="btn btn-gold" href="#book">احجز ميعادك</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <span class="hero-mark" aria-hidden="true" style="font-size:22vw;letter-spacing:-.02em">SAYED</span>
+    <div class="wrap hero-in">
+      <div class="eyebrow"><i class="dot"></i> <span id="openState">مفتوح دلوقتي</span> لحد 3 بالليل</div>
+      <h1>ستايلك يبدأ من <em>الكرسي</em> بتاعنا.</h1>
+      <p class="lede">قص، صبغة، بروتين وعناية بالبشرة — في مصر الجديدة، هيليوبوليس. اختار خدمتك وميعادك، والحجز يوصل للمحل على واتساب في ثانية.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#book">احجز ميعادك دلوقتي</a>
+        <a class="btn btn-ghost" href="#services">شوف الخدمات</a>
+      </div>
+      <div class="trust">
+        <div><b>٤.٨</b><span>تقييم جوجل</span></div>
+        <div><b>٩ص – ٣ص</b><span>شغالين كل يوم</span></div>
+        <div><b>١٠+</b><span>سنين خبرة</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span>HAIRCUT ✦ BEARD ✦ COLOR ✦ GROOM ✦ SKIN CARE ✦ PROTEIN ✦</span>
+      <span>HAIRCUT ✦ BEARD ✦ COLOR ✦ GROOM ✦ SKIN CARE ✦ PROTEIN ✦</span>
+    </div>
+  </div>
+
+  <!-- ================= BOOKING ================= -->
+  <section id="book">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">BOOKING</p>
+        <h2 class="sec-title">احجز ميعادك من غير مكالمات</h2>
+        <p class="sec-sub">اختار الخدمة والميعاد — وبعدها الحجز يتبعت على واتساب المحل ويتأكد من حد من الفريق.</p>
+      </div>
+
+      <div class="book">
+        <div class="book-head">
+          <h2>ميعادك الجديد</h2>
+          <p>المواعيد كل 30 دقيقة، من 9 الصبح لـ 3 بالليل.</p>
+          <div class="steps" aria-hidden="true">
+            <i class="on" data-bar="1"></i><i data-bar="2"></i><i data-bar="3"></i>
+          </div>
+        </div>
+
+        <div class="step-body">
+          <!-- step 1 -->
+          <div class="step on" data-step="1">
+            <p class="step-q">1 · اختار الخدمة</p>
+            <div class="branch-grid" id="serviceGrid"></div>
+            <p class="svc-note">السعر بيتحدد في الفرع، وبنأكدلك عليه قبل ما نبدأ. الخدمات المركّبة بتاخد وقت أطول شوية.</p>
+          </div>
+
+          <!-- step 2 -->
+          <div class="step" data-step="2">
+            <p class="step-q">2 · اختار اليوم والميعاد</p>
+            <div class="days" id="days"></div>
+            <div class="slots" id="slots"></div>
+            <p class="slots-empty" id="slotsEmpty" hidden>الفرع قافل النهاردة أو المواعيد عدّت — اختار يوم تاني.</p>
+          </div>
+
+          <!-- step 3 -->
+          <div class="step" data-step="3">
+            <p class="step-q">3 · راجع وأكد</p>
+            <div class="summary" id="summary"></div>
+            <label class="field">
+              <span>اسمك (اختياري)</span>
+              <input id="nameInput" type="text" placeholder="مثال: أحمد" autocomplete="name">
+            </label>
+            <div class="wa-preview">
+              <span class="pv-label">الرسالة اللي هتوصل للمحل</span>
+              <div class="wa-bubble" id="waPreview"></div>
+            </div>
+            <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.13c-1.5 0-2.98-.4-4.27-1.16l-.31-.18-3.12.82.83-3.04-.2-.31a8.16 8.16 0 0 1-1.25-4.35c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.15 8.21zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.8.98-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+              أكد الحجز على واتساب
+            </a>
+            <p class="wa-note">هيفتح واتساب المحل على 01118884555 برسالة فيها كل التفاصيل جاهزة — تبعتها وخلاص.</p>
+          </div>
+
+          <div class="nav-row">
+            <button class="btn btn-ghost" id="backBtn" type="button" disabled>رجوع</button>
+            <button class="btn btn-gold" id="nextBtn" type="button" disabled>التالي</button>
+          </div>
+        </div>
+
+        <div class="book-foot">
+          <span>الحجز مجاني، والدفع في الفرع.</span>
+          <span>الطلب بيتبعت على واتساب المحل.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">SERVICES</p>
+        <h2 class="sec-title">الخدمات</h2>
+        <p class="sec-sub">قص، صبغة، بروتين، عناية بالبشرة، وتجهيز العريس — كله في مكان واحد.</p>
+      </div>
+      <div class="svc-list" id="svcList"></div>
+    </div>
+  </section>
+
+  <!-- ================= BRANCHES ================= -->
+  <section id="branches">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">LOCATION</p>
+        <h2 class="sec-title">الفرع</h2>
+        <p class="sec-sub">مصر الجديدة — هيليوبوليس، شغالين من 9 الصبح لـ 3 بالليل، طول أيام الأسبوع.</p>
+      </div>
+      <div class="br-grid" id="brGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="brand-txt" style="align-items:center"><b class="latin" style="font-size:17px">SAYED ALI</b><span>BARBER SHOP</span></span>
+    <p>١٣٢ شارع عمر بن الخطاب، الماظة، مصر الجديدة، القاهرة · يوميًا من 9 ص لـ 3 ص</p>
+    <div class="foot-links">
+      <a href="https://wa.me/201118884555" target="_blank" rel="noopener">واتساب</a>
+      <a href="tel:+201118884555">01118884555</a>
+      <a href="https://www.google.com/maps/place/SAYED+ALI+%28Barber+Shop%29+Misr+El+Gadida/@30.0828235,31.3479331,17z" target="_blank" rel="noopener">الخريطة</a>
+    </div>
+    <p class="demo-note">الأسعار والخدمات بتتأكد من المحل.</p>
+    <p style="opacity:.6">© 2026 SAYED ALI Barber Shop</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div class="sticky-in">
+    <div class="sticky-info">
+      <b id="stickyTitle">جاهز تحجز؟</b>
+      <span id="stickySub">اختار الفرع والخدمة والميعاد</span>
+    </div>
+    <a class="btn btn-gold" id="stickyBtn" href="#book">كمّل الحجز</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var BRANCH = {
+    id:'heliopolis', name:'مصر الجديدة — هيليوبوليس', area:'الماظة',
+    addr:'١٣٢ شارع عمر بن الخطاب، الماظة، مصر الجديدة، القاهرة',
+    wa:'201118884555', phone:'01118884555',
+    map:'https://www.google.com/maps/place/SAYED+ALI+%28Barber+Shop%29+Misr+El+Gadida/@30.0828235,31.3479331,17z'
+  };
+
+  var SERVICES = [
+    { id:'haircut',  name:'قص شعر',          en:'Haircut',          desc:'قص دقيق على مقاسك، وتصفيف نهائي', dur:30 },
+    { id:'color',    name:'صبغة شعر',        en:'Hair Color',       desc:'صبغة احترافية بمنتجات أصلية',      dur:60 },
+    { id:'protein',  name:'بروتين',          en:'Protein Treatment',desc:'علاج بروتين لشعر أنعم وأصح',       dur:45 },
+    { id:'skincare', name:'عناية بالبشرة',   en:'Skin Care',        desc:'تنظيف وماسك لبشرة نضرة',           dur:30 },
+    { id:'groom',    name:'باكدج العريس',    en:'Groom Package',    desc:'تجهيز كامل ليوم الفرح',            dur:90, tag:'للعروسين' },
+    { id:'full',     name:'الخدمة الكاملة',  en:'Full Service',     desc:'جلسة عناية كاملة من الأول للآخر',  dur:75 }
+  ];
+
+  var DAY_NAMES = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+  var state = { service:null, dayIndex:0, time:null, step:1 };
+
+  /* ---------- dates in Cairo ---------- */
+  function cairoNowParts(){
+    var p = new Intl.DateTimeFormat('en-GB',{ timeZone:'Africa/Cairo', year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false })
+      .formatToParts(new Date());
+    var o = {};
+    p.forEach(function(x){ if(x.type!=='literal') o[x.type]=x.value; });
+    return { y:+o.year, m:+o.month, d:+o.day, h:+o.hour % 24, min:+o.minute };
+  }
+
+  function buildDays(){
+    var now = cairoNowParts();
+    var out = [];
+    for(var i=0;i<10;i++){
+      var dt = new Date(Date.UTC(now.y, now.m-1, now.d + i));
+      out.push({ index:i, dow:dt.getUTCDay(), day:dt.getUTCDate(), month:dt.getUTCMonth(),
+                 label: i===0 ? 'النهاردة' : (i===1 ? 'بكرة' : DAY_NAMES[dt.getUTCDay()]),
+                 date: dt.getUTCDate()+' '+MONTHS[dt.getUTCMonth()] });
+    }
+    return out;
+  }
+  var DAYS = buildDays();
+
+  function slotLabel(minutes){
+    var m = minutes%60, hh = Math.floor(minutes/60) % 24;
+    var h12 = hh%12; if(h12===0) h12=12;
+    return h12+':'+String(m).padStart(2,'0')+' '+(hh<12?'ص':'م');
+  }
+  function buildSlots(){
+    var arr=[];
+    for(var t=9*60; t<=26*60+30; t+=30) arr.push(t);
+    return arr;
+  }
+  var SLOTS = buildSlots();
+
+
+  /* ---------- render option buttons ---------- */
+  function serviceBtn(s){
+    return '<button type="button" class="opt" data-service="'+s.id+'" aria-pressed="false">'
+      + '<span class="opt-main"><b>'+s.name+(s.tag?'<span class="tag">'+s.tag+'</span>':'')+'</b>'
+      + '<span>'+s.desc+'</span></span>'
+      + '<span class="opt-side">'+s.dur+' دقيقة</span>'
+      + '<span class="tick">✓</span></button>';
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  $('serviceGrid').innerHTML = SERVICES.map(serviceBtn).join('');
+
+  $('svcList').innerHTML = SERVICES.map(function(s){
+    return '<div class="svc"><div class="svc-i"><b>'+s.name+'</b><span>'+s.desc+'</span></div>'
+      + '<div class="svc-p"><b>السعر في الفرع</b><span>'+s.dur+' دقيقة</span></div></div>';
+  }).join('');
+
+  $('brGrid').innerHTML = '<div class="br br-single">'
+    + '<div class="br-top"><div><span class="area">'+BRANCH.area+'</span><h3>'+BRANCH.name+'</h3></div>'
+    + '<span class="brand-mark" style="width:34px;height:34px;font-size:13px">✂</span></div>'
+    + '<p class="addr">'+BRANCH.addr+'</p>'
+    + '<p class="hrs">يوميًا · 9:00 ص — 3:00 ص</p>'
+    + '<div class="br-actions">'
+    + '<a class="chip pick" href="#book" data-pick-branch="'+BRANCH.id+'">احجز ميعادك</a>'
+    + '<a class="chip" href="https://wa.me/'+BRANCH.wa+'" target="_blank" rel="noopener">واتساب</a>'
+    + '<a class="chip" href="'+BRANCH.map+'" target="_blank" rel="noopener">الخريطة</a>'
+    + '</div></div>';
+
+  /* ---------- days + slots ---------- */
+  function renderDays(){
+    $('days').innerHTML = DAYS.map(function(d){
+      return '<button type="button" class="day" data-day="'+d.index+'" aria-pressed="'+(state.dayIndex===d.index)+'">'
+        + '<span>'+d.label+'</span><b>'+d.day+'</b></button>';
+    }).join('');
+  }
+
+  function renderSlots(){
+    var now = cairoNowParts();
+    var cutoff = now.h*60 + now.min;
+    var open = SLOTS.filter(function(t){ return !(state.dayIndex===0 && t <= cutoff + 15); });
+    $('slots').innerHTML = open.map(function(t){
+      var sel = state.time===t;
+      return '<button type="button" class="slot" data-time="'+t+'" aria-pressed="'+sel+'">'+slotLabel(t)+'</button>';
+    }).join('');
+    $('slotsEmpty').hidden = open.length > 0;
+  }
+
+  /* ---------- selection state ---------- */
+  function paintSelection(){
+    [].forEach.call(document.querySelectorAll('[data-branch]'), function(el){
+      el.setAttribute('aria-pressed', String(state.branch===el.dataset.branch));
+    });
+    [].forEach.call(document.querySelectorAll('[data-service]'), function(el){
+      el.setAttribute('aria-pressed', String(state.service===el.dataset.service));
+    });
+    [].forEach.call(document.querySelectorAll('[data-day]'), function(el){
+      el.setAttribute('aria-pressed', String(state.dayIndex===+el.dataset.day));
+    });
+    [].forEach.call(document.querySelectorAll('[data-time]'), function(el){
+      el.setAttribute('aria-pressed', String(state.time===+el.dataset.time));
+    });
+  }
+
+  function getBranch(){ return BRANCH; }
+  function getService(){ return SERVICES.filter(function(s){ return s.id===state.service; })[0] || null; }
+  function getDay(){ return DAYS[state.dayIndex]; }
+
+  function canAdvance(){
+    if(state.step===1) return !!state.service;
+    if(state.step===2) return state.time!==null;
+    return true;
+  }
+
+  /* ---------- summary + whatsapp ---------- */
+  function waMessage(){
+    var b=getBranch(), s=getService(), d=getDay();
+    var name = ($('nameInput').value||'').trim();
+    var lines = [
+      'مرحبًا SAYED ALI،',
+      'عايز أحجز ميعاد:',
+      '',
+      '• الفرع: '+b.name,
+      '• الخدمة: '+s.name+' ('+s.dur+' دقيقة)',
+      '• اليوم: '+d.label+' — '+d.date,
+      '• الميعاد: '+slotLabel(state.time)
+    ];
+    if(name) lines.push('• الاسم: '+name);
+    lines.push('', 'الرسالة دي جاية من صفحة الحجز أونلاين.');
+    return lines.join('\n');
+  }
+
+  function renderSummary(){
+    var b=getBranch(), s=getService(), d=getDay();
+    if(!b||!s||state.time===null) return;
+    $('summary').innerHTML =
+      row('الفرع', b.name) +
+      row('العنوان', b.addr) +
+      row('الخدمة', s.name+' · '+s.dur+' دقيقة') +
+      row('اليوم', d.label+' — '+d.date) +
+      row('الميعاد', slotLabel(state.time)) +
+      '<div class="sum-row total"><span>السعر</span><b>في الفرع</b></div>';
+    var waHref = 'https://wa.me/'+BRANCH.wa+'?text='+encodeURIComponent(waMessage());
+    $('waBtn').href = waHref;
+    $('waBtn').setAttribute('data-wa', waHref);
+    if($('waPreview')) $('waPreview').textContent = waMessage();
+  }
+  function row(k,v){ return '<div class="sum-row"><span>'+k+'</span><b>'+v+'</b></div>'; }
+
+  function renderSticky(){
+    var b=getBranch(), s=getService();
+    var done = b && s && state.time!==null;
+    var bar = $('sticky');
+    if(done){
+      $('stickyTitle').textContent = b.name+' · '+s.name;
+      $('stickySub').textContent = getDay().label+' '+getDay().date+' · '+slotLabel(state.time);
+      $('stickyBtn').textContent = 'أكد على واتساب';
+      $('stickyBtn').setAttribute('href', 'https://wa.me/'+BRANCH.wa+'?text='+encodeURIComponent(waMessage()));
+      $('stickyBtn').setAttribute('target','_blank');
+      $('stickyBtn').setAttribute('rel','noopener');
+      bar.classList.add('on');
+    } else if(state.step>1 || b){
+      $('stickyTitle').textContent = 'كمّل حجزك';
+      $('stickySub').textContent = 'فاضل '+(b?'الخدمة والميعاد':'الفرع والخدمة والميعاد');
+      $('stickyBtn').textContent = 'كمّل';
+      $('stickyBtn').removeAttribute('target');
+      $('stickyBtn').setAttribute('href', '#book');
+      bar.classList.add('on');
+    } else {
+      bar.classList.remove('on');
+    }
+  }
+
+  /* ---------- step navigation ---------- */
+  function goStep(n){
+    state.step = Math.max(1, Math.min(3, n));
+    [].forEach.call(document.querySelectorAll('.step'), function(el){
+      el.classList.toggle('on', +el.dataset.step === state.step);
+    });
+    [].forEach.call(document.querySelectorAll('[data-bar]'), function(el){
+      el.classList.toggle('on', +el.dataset.bar <= state.step);
+    });
+    $('backBtn').disabled = state.step===1;
+    $('nextBtn').hidden = state.step===3;
+    $('nextBtn').textContent = state.step===2 ? 'راجع الحجز' : 'التالي';
+    $('nextBtn').disabled = !canAdvance();
+    if(state.step===3) renderSummary();
+    var anchor = document.getElementById('book');
+    if(state.step>1 && anchor.getBoundingClientRect().top < -40){
+      anchor.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    renderSticky();
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('button,a') : null;
+    if(!t) return;
+
+    if(t.dataset.pickBranch){
+      goStep(state.service ? (state.time!==null ? 3 : 2) : 1);
+      return;
+    }
+    if(t.dataset.service){
+      state.service = t.dataset.service;
+      paintSelection(); renderSticky();
+      $('nextBtn').disabled = !canAdvance();
+      return;
+    }
+    if(t.dataset.day !== undefined && t.dataset.day !== null && t.classList.contains('day')){
+      state.dayIndex = +t.dataset.day;
+      state.time = null;
+      renderDays(); renderSlots(); renderSticky();
+      $('nextBtn').disabled = !canAdvance();
+      return;
+    }
+    if(t.dataset.time){
+      state.time = +t.dataset.time;
+      paintSelection(); renderSticky();
+      $('nextBtn').disabled = !canAdvance();
+      return;
+    }
+    if(t.id==='nextBtn'){
+      if(state.step<3 && canAdvance()) goStep(state.step+1);
+      return;
+    }
+    if(t.id==='backBtn'){ goStep(state.step-1); return; }
+    if(t.id==='stickyBtn'){
+      if(state.service && state.time!==null){ return; } // real WhatsApp link
+      goStep(state.step);
+      return;
+    }
+  });
+
+  $('nameInput').addEventListener('input', function(){ if(state.step===4) renderSummary(); });
+
+  /* ---------- open status ---------- */
+  (function(){
+    var n = cairoNowParts();
+    var mins = n.h*60 + n.min;
+    var open = mins >= 9*60 || mins < 3*60;
+    var el = document.getElementById('openState');
+    el.textContent = open ? 'مفتوح دلوقتي' : 'قافل دلوقتي';
+    if(!open){ el.parentNode.innerHTML = '<i class="dot" style="background:#8C94A0"></i> <span id="openState">قافل دلوقتي</span> · بيفتح 9 الصبح'; }
+  })();
+
+  /* ---------- init ---------- */
+  renderDays();
+  renderSlots();
+  paintSelection();
+  goStep(1);
+})();
+</script>
+</body>
+</html>
